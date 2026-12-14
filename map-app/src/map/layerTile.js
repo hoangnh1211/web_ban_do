@@ -39,6 +39,8 @@ const BASE_LAYERS = [
   { id: 'googlemap', title: 'Google Map', source: 'Google', url: 'http://mt1.google.com/vt/lyrs=r&hl=en&x={x}&y={y}&z={z}' },
   { id: 'googlesatellite', title: 'Google vệ tinh', source: 'Google', url: 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', visible: true },
   { id: 'googleterriar', title: 'Google địa hình', source: 'Google', url: 'https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}' },
+  // Esri World Topo Map (thứ tự URL là z/y/x)
+  { id: 'esri_world_topo', title: 'Esri địa hình', source: 'Esri', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}' },
   { id: 'bandohanhchinh_vnsdi', title: 'Hành chính VNSDI', source: 'VNSDI', url: `https://quyhoachthuyloi.vn/vnsdi-proxy/{z}/{y}/{x}?token=${import.meta.env.VITE_VNSDI_TOKEN}` },
   // Lớp nền VNSDI từ cổng kịch bản BĐKH (thứ tự URL là z/y/x)
   { id: 'nen_kichban_bdkh', title: 'Nền kịch bản BĐKH', source: 'Bộ NN&MT', url: 'https://kichbanbdkhvn.mae.gov.vn/api/vnsdi-tile/{z}/{y}/{x}' },

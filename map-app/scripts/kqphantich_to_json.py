@@ -1,11 +1,11 @@
-# Cập nhật src/data/ketQuaPhanTich.json từ file tổng hợp KQ_PhanTich/TH_2_thoiky.xlsx.
+# Cập nhật src/data/ketQuaPhanTich.json từ file tổng hợp KQ_PhanTich/TH_2_thoiky_<ngày>.xlsx.
 #
-#   python scripts/kqphantich_to_json.py <TH_2_thoiky.xlsx> <ketQuaPhanTich.json>
+#   python scripts/kqphantich_to_json.py <TH_2_thoiky_<ngày>.xlsx> <ketQuaPhanTich.json>
 #
 # Đọc 2 sheet "Jan-Feb" (d1 - xả nước gia tăng) và "Mar-May" (d2 - tưới dưỡng); mỗi dòng: PA, vị trí, X, Y, ...
 # Giữ nguyên trong JSON: tên/loại vị trí, nhãn giai đoạn, code/group kịch bản. Thay: fields, results, số liệu vị trí.
 # PA1.4 thời kỳ tưới dưỡng lấy theo dòng "PA1.4td".
-import sys, re, json, unicodedata
+import sys, os, re, json, unicodedata
 import openpyxl
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -37,8 +37,6 @@ FIELDS = [
     (18, 't4', 'giờ'),
     (19, 'ratioPossible', '%'),
 ]
-# Cột M trong Excel bị trùng tiêu đề với cột L ("Thời gian MN < Zđồng"); số liệu là số giờ MN > Zđồng
-LABEL_OVERRIDES = {12: 'Thời gian MN > Zđồng'}
 
 
 def slug(text):
@@ -50,7 +48,7 @@ def slug(text):
 
 wb = openpyxl.load_workbook(xlsx_path, data_only=True, read_only=True)
 header = next(wb[PERIODS['d1']].iter_rows(min_row=3, max_row=3, values_only=True))
-label_of = lambda c: LABEL_OVERRIDES.get(c) or re.sub(r'\s+', ' ', re.sub(r'\s*\([^)]*\)\s*$', '', header[c])).strip()
+label_of = lambda c: re.sub(r'\s+', ' ', re.sub(r'\s*\([^)]*\)\s*$', '', header[c])).strip()
 # sheet → { PA: { id: dòng } }
 sheets = {}
 for period, name in PERIODS.items():
@@ -75,7 +73,7 @@ for s in data['stations']:
     s.pop('ztk', None)
     s.update(lon=r[2], lat=r[3], distanceKm=round(r[4], 3), zd=round(r[5], 3))
 
-data['source'] = 'KQ_PhanTich/TH_2_thoiky.xlsx, sheet "Jan-Feb" và "Mar-May"'
+data['source'] = f'KQ_PhanTich/{os.path.basename(xlsx_path)}, sheet "Jan-Feb" và "Mar-May"'
 for period, name in PERIODS.items():
     data['periods'][period]['source'] = name
 data['fields'] = [{'key': k, 'label': label_of(c), 'unit': unit} for c, k, unit in FIELDS]

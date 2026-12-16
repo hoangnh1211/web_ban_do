@@ -274,6 +274,14 @@ const nen_kichban_bdkh = new TileLayer({
     visible: false,
 });
 
+// Esri World Topo Map (thứ tự URL là z/y/x)
+const esri_world_topo = new TileLayer({
+    source: new XYZ({
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'
+    }),
+    visible: false,
+});
+
 // export const danhMucQuyHoach = new TileLayer({
 //     source: new TileWMS({
 //         ratio: 1,tileSize: 256,serverType: 'geoserver',tilePixelRatio: 1,
@@ -924,6 +932,10 @@ export const ListLayer = [
     {
         id: 'nen_kichban_bdkh',
         layer: nen_kichban_bdkh
+    },
+    {
+        id: 'esri_world_topo',
+        layer: esri_world_topo
     },
     {
         id: 'sudungdat_vn',

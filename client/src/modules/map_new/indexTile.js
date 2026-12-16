@@ -16,8 +16,9 @@ import Info from './info';
 import VectorSource from 'ol/source/Vector';
 import TileWMS from 'ol/source/TileWMS';
 import BaseLayerSwitcher from './baseLayerSwitcher';
+import ChuGiai from './chuGiai';
 
-// Lớp nền: 6 lớp đầu trong listLayer (cùng thứ tự index với toggleLayersNenVisibility)
+// Lớp nền: 7 lớp đầu trong listLayer (cùng thứ tự index với toggleLayersNenVisibility)
 const BASE_LAYER_ITEMS = [
     { title: 'Bản đồ địa hình', source: 'vbeta' },
     { title: 'Google Map', source: 'Google' },
@@ -25,6 +26,7 @@ const BASE_LAYER_ITEMS = [
     { title: 'Google địa hình', source: 'Google' },
     { title: 'Hành chính Việt Nam', source: 'VNSDI' },
     { title: 'Nền VNSDI (Kịch bản BĐKH)', source: 'VNSDI' },
+    { title: 'Esri địa hình', source: 'Esri' },
 ].map((item, index) => ({ ...item, layer: listLayer[index] }));
 
 const searchNormalStyle = function (feature, resolution) {
@@ -254,7 +256,7 @@ function MapNew() {
                 <button type="button" id="popup-closer" className="ol-popup-closer"></button>
                 {dataMap && <Table data={dataMap.data} setInfo={setShowInfo} />}
             </div>
-            <div id="coord-display" style={{ fontSize: 12, color: '#374151', position: 'fixed', bottom: 12, right: open ? (windowWidth <= 1440 ? 284 : 384) : 132, backgroundColor: 'rgba(255,255,255,0.92)', padding: '5px 10px', borderRadius: 999, boxShadow: '0 2px 8px rgba(15, 40, 80, 0.18)', fontVariantNumeric: 'tabular-nums' }}>
+            <div id="coord-display" style={{ fontSize: 12, color: '#374151', position: 'fixed', bottom: 12, right: open ? (windowWidth <= 1440 ? 344 : 384) : 132, backgroundColor: 'rgba(255,255,255,0.92)', padding: '5px 10px', borderRadius: 999, boxShadow: '0 2px 8px rgba(15, 40, 80, 0.18)', fontVariantNumeric: 'tabular-nums' }}>
                 Tọa độ: -
             </div>
             {showInfo && dataMap && <Info data={dataMap.data} setInfo={setShowInfo} />}
@@ -288,7 +290,7 @@ function MapNew() {
                     position: "fixed",
                     bottom: 12,
                     right: 12,
-                    width: windowWidth <= 1440 ? 260 : 360,
+                    width: windowWidth <= 1440 ? 320 : 360,
                     zIndex: 9999,
                     ...(open && {
                         background: "#fff",
@@ -324,11 +326,7 @@ function MapNew() {
                             ×
                         </button>
 
-                        <img
-                            src="image/Chugiai2.png"
-                            alt="Chú giải"
-                            style={{ width: "calc(100% + 6px)", margin: -3, display: "block" /* cắt viền đen của ảnh */ }}
-                        />
+                        <ChuGiai />
                     </>
                 }
                 {!open && <button style={{ fontSize: 13, fontWeight: 600, color: '#1565c0', position: 'fixed', bottom: 12, right: 12, padding: '8px 14px', backgroundColor: 'white', border: 'none', borderRadius: 999, boxShadow: '0 2px 10px rgba(15, 40, 80, 0.2)', cursor: 'pointer' }} onClick={() => setOpen(true)}>
